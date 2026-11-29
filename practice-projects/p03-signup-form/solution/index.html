@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Coding Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form class="signup" action="#" method="post">
+    <h1>Join the Coding Club</h1>
+    <p class="sub">It takes less than a minute.</p>
+
+    <label for="name">Full name</label>
+    <input id="name" name="name" type="text" placeholder="Ada Okafor" required minlength="2">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="ada@example.com" required>
+
+    <label for="password">Password <small>(at least 8 characters)</small></label>
+    <input id="password" name="password" type="password" required minlength="8">
+
+    <label for="track">Which track interests you?</label>
+    <select id="track" name="track" required>
+      <option value="">-- choose one --</option>
+      <option>Front end</option>
+      <option>Back end</option>
+      <option>Full stack</option>
+    </select>
+
+    <fieldset>
+      <legend>Experience level</legend>
+      <label class="inline"><input type="radio" name="level" value="new" checked> Brand new</label>
+      <label class="inline"><input type="radio" name="level" value="some"> A little</label>
+      <label class="inline"><input type="radio" name="level" value="lots"> A lot</label>
+    </fieldset>
+
+    <label for="about">Tell us about yourself</label>
+    <textarea id="about" name="about" rows="3"></textarea>
+
+    <label class="inline"><input type="checkbox" name="terms" required> I agree to the club rules</label>
+
+    <button type="submit">Create account</button>
+  </form>
+</body>
+</html>

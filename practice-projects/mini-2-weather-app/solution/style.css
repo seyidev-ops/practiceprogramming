@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #0a1931; color: #fff; font-family: "Segoe UI", Arial, sans-serif; }
+.app { max-width: 1000px; margin: 0 auto; padding: 48px 20px; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 24px; }
+
+.search { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.search input {
+  width: 320px; max-width: 100%; padding: 10px 0; font-size: 1.3rem;
+  color: #fff; background: transparent; border: none; border-bottom: 2px solid rgba(255,255,255,.7);
+}
+.search input:focus { outline: none; border-bottom-color: #ff1e42; }
+.search button {
+  background: #ff1e42; color: #fff; border: none; border-radius: 6px;
+  padding: 12px 26px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer;
+}
+.search button:disabled { opacity: .6; cursor: wait; }
+.message { min-height: 1.5em; color: #ffb3c0; }
+
+/* CSS Grid: as many 230px-wide cards per row as fit */
+.cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 26px; margin-top: 16px; }
+.city {
+  position: relative; background: #fff; color: #1e2432; border-radius: 20px; padding: 28px 24px;
+  box-shadow: 0 10px 0 -2px rgba(255,255,255,.25); animation: pop .35s ease;
+}
+.city h2 { font-size: 1.3rem; margin: 0; font-weight: 500; }
+.city sup.country { background: #ff8c00; color: #fff; font-size: .7rem; border-radius: 30px; padding: 2px 6px; margin-left: 4px; }
+.temp { font-size: 4.4rem; font-weight: 700; margin: 12px 0 0; }
+.temp sup { font-size: 1.6rem; }
+.icon { font-size: 3.6rem; margin: 6px 0; }
+.desc { text-transform: uppercase; font-size: .8rem; letter-spacing: .5px; color: #555; }
+.remove { position: absolute; top: 14px; right: 16px; border: none; background: none; font-size: 1.2rem; cursor: pointer; color: #999; }
+.remove:hover { color: #ff1e42; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamTube</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">▶ StreamTube</a>
+    <input id="search" type="search" placeholder="Search videos…" aria-label="Search videos">
+  </header>
+
+  <main class="page">
+    <!-- The player is hidden until you click a video -->
+    <section id="player" class="player" hidden>
+      <video id="video" controls autoplay></video>
+      <h1 id="playerTitle"></h1>
+      <p class="meta"><span id="playerViews"></span> · <button id="likeBtn">👍 <span id="likes">0</span></button></p>
+      <p id="playerDesc" class="desc"></p>
+    </section>
+
+    <h2 class="section-title"><span class="dot"></span> Trending Videos</h2>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

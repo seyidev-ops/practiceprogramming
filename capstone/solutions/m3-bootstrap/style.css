@@ -1,0 +1,35 @@
+/* FoodieHub - Milestone 3: Bootstrap does most of the work.
+   We only add the brand look that Bootstrap does not know about. */
+:root { --brand: #ce0505; }
+
+body { font-family: "Segoe UI", Arial, sans-serif; color: #192f60; }
+
+.bg-brand { background-color: #eb2929; }
+
+.logo {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: #fff; color: var(--brand);
+  font-size: 56px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-sm { width: 44px; height: 44px; font-size: 22px; }
+
+.hero {
+  min-height: 480px;
+  background: url("images/hero.svg") center / cover no-repeat;
+}
+
+.quick-card { transition: transform .2s, box-shadow .2s; color: inherit; }
+.quick-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
+.quick-img { width: 45%; object-fit: cover; }
+
+.result-img { width: 120px; height: 100px; object-fit: cover; }
+.filter-card { top: 1rem; }
+
+.banner-img { height: 360px; object-fit: cover; }
+
+/* Our own @media rule: on phones make the banner shorter */
+@media (max-width: 576px) {
+  .banner-img { height: 200px; }
+  .result-img { width: 84px; height: 72px; }
+}
