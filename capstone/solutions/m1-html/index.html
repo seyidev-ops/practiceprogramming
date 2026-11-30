@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- meta tags give the browser information about the page -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodieHub - discover the best food and drinks near you">
+  <title>FoodieHub | Find the best food near you</title>
+</head>
+<body>
+  <!-- ===== HERO: the big banner at the top of the home page ===== -->
+  <header class="hero">
+    <nav class="top-nav">
+      <a href="#" class="nav-link">Get the App</a>
+      <div class="nav-right">
+        <a href="#" class="nav-link">Log in</a>
+        <a href="#" class="nav-button">Sign up</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="logo">e!</div>
+      <h1 class="hero-title">Find the best restaurants, cafés and bars</h1>
+
+      <!-- The search area: a dropdown plus a text box -->
+      <form class="search-bar" action="filter.html">
+        <select name="location" class="location-select">
+          <option value="">📍 Select a city</option>
+          <option value="1">Lagos</option>
+          <option value="2">Nairobi</option>
+          <option value="3">Mumbai</option>
+          <option value="4">London</option>
+        </select>
+        <input type="text" class="search-input" placeholder="🔍 Search for restaurants">
+      </form>
+    </div>
+  </header>
+
+  <!-- ===== QUICK SEARCHES: one card per meal type ===== -->
+  <main class="container">
+    <h2 class="section-title">Quick Searches</h2>
+    <p class="section-subtitle">Discover restaurants by type of meal</p>
+
+    <div class="quick-grid">
+      <a class="quick-card" href="filter.html?mealtype=1">
+        <img src="images/meal-breakfast.svg" alt="Breakfast">
+        <div class="quick-text"><h3>Breakfast</h3><p>Start your day with a hearty breakfast</p></div>
+      </a>
+      <a class="quick-card" href="filter.html?mealtype=2">
+        <img src="images/meal-lunch.svg" alt="Lunch">
+        <div class="quick-text"><h3>Lunch</h3><p>Quick and filling lunch spots near you</p></div>
+      </a>
+      <a class="quick-card" href="filter.html?mealtype=3">
+        <img src="images/meal-dinner.svg" alt="Dinner">
+        <div class="quick-text"><h3>Dinner</h3><p>Sit-down dinners for friends and family</p></div>
+      </a>
+      <a class="quick-card" href="filter.html?mealtype=4">
+        <img src="images/meal-snacks.svg" alt="Snacks">
+        <div class="quick-text"><h3>Snacks</h3><p>Bites and treats for any time of day</p></div>
+      </a>
+      <a class="quick-card" href="filter.html?mealtype=5">
+        <img src="images/meal-drinks.svg" alt="Drinks">
+        <div class="quick-text"><h3>Drinks</h3><p>Smoothies, coffee, juice and more</p></div>
+      </a>
+      <a class="quick-card" href="filter.html?mealtype=6">
+        <img src="images/meal-nightlife.svg" alt="Nightlife">
+        <div class="quick-text"><h3>Nightlife</h3><p>Late-night spots with music and food</p></div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 FoodieHub &middot; A practice project</p>
+  </footer>
+</body>
+</html>

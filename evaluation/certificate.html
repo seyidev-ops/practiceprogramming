@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Generator — Full Stack Web Development</title>
+  <style>
+    :root { --c1: #1c7ed6; --c2: #0b7285; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #eef2f7; color: #1f2937; }
+    .controls { font-family: "Segoe UI", Arial, sans-serif; max-width: 1000px; margin: 20px auto; padding: 16px; background: #fff; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .controls label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; flex: 1 1 200px; }
+    .controls input, .controls select { padding: 8px 10px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .controls button { padding: 10px 18px; font-size: 15px; border: 0; border-radius: 6px; background: #1c7ed6; color: #fff; cursor: pointer; }
+    .note { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: #6b7280; max-width: 1000px; margin: 0 auto 10px; padding: 0 16px; }
+    .cert { width: 1000px; max-width: calc(100vw - 32px); aspect-ratio: 1.414; margin: 0 auto 40px; background: #fff; display: flex; box-shadow: 0 10px 30px rgba(0,0,0,.15); position: relative; overflow: hidden; }
+    .band { width: 22%; background: linear-gradient(160deg, var(--c1), var(--c2)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6% 2%; text-align: center; font-family: "Segoe UI", Arial, sans-serif; }
+    .band .icon { font-size: clamp(28px, 6vw, 64px); }
+    .band small { letter-spacing: 1px; font-size: clamp(8px, 1.2vw, 12px); }
+    .body { flex: 1; padding: 6% 7%; display: flex; flex-direction: column; }
+    .program { font-family: "Segoe UI", Arial, sans-serif; color: var(--c2); letter-spacing: 2px; font-weight: 700; font-size: clamp(10px, 1.6vw, 16px); border-bottom: 1px solid #d1d5db; padding-bottom: 2%; }
+    .kind { margin-top: 5%; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; letter-spacing: 1px; font-size: clamp(10px, 1.6vw, 16px); color: #374151; }
+    .certify { margin-top: 2%; color: #6b7280; font-size: clamp(10px, 1.6vw, 16px); }
+    .name { font-size: clamp(26px, 5.5vw, 56px); color: var(--c2); font-weight: 700; margin: 2% 0; }
+    .text { font-size: clamp(10px, 1.7vw, 17px); line-height: 1.5; color: #374151; }
+    .extra { margin-top: 2%; font-size: clamp(10px, 1.5vw, 15px); color: #4b5563; word-break: break-all; }
+    .footer { margin-top: auto; display: flex; justify-content: space-between; font-family: "Segoe UI", Arial, sans-serif; font-size: clamp(9px, 1.3vw, 13px); color: #6b7280; }
+    .footer div { border-top: 1px solid #9ca3af; padding-top: 6px; min-width: 30%; }
+    .stars { color: #fcc419; letter-spacing: 3px; }
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #fff; }
+      .controls, .note { display: none; }
+      .cert { width: 100vw; max-width: none; height: 100vh; aspect-ratio: auto; margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label>Your full name <input id="name" value="Your Name" maxlength="60"></label>
+    <label>Certificate
+      <select id="kind">
+        <option value="completion">Course Completion Certificate</option>
+        <option value="internship">Internship Certificate</option>
+        <option value="super">Super Intern Certificate (best performance)</option>
+        <option value="m1">Module One: HTML, CSS &amp; Bootstrap</option>
+        <option value="m2">Module Two: JavaScript</option>
+        <option value="m3">Module Three: Node.js, Express.js &amp; MongoDB</option>
+        <option value="m4">Module Four: React.js</option>
+      </select>
+    </label>
+    <label>Capstone live URL (optional) <input id="url" placeholder="https://foodiehub-yourname.onrender.com"></label>
+    <label>Date <input id="date" type="date"></label>
+    <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+  <p class="note">Self-assessed certificate for a self-paced class. Please only generate the certificates you have honestly earned — see the requirements on the Certificates page.</p>
+
+  <div class="cert" id="cert">
+    <div class="band"><div class="icon">&lt;/&gt;</div><div id="bandText"><small>FULL STACK<br>WEB DEVELOPMENT<br>PROGRAM</small></div><div class="stars" id="stars"></div></div>
+    <div class="body">
+      <div class="program">FULL STACK WEB DEVELOPMENT — SELF-PACED INTERNSHIP PROGRAM</div>
+      <div class="kind" id="kindTitle"></div>
+      <div class="certify">This is to certify that</div>
+      <div class="name" id="nameOut"></div>
+      <div class="text" id="textOut"></div>
+      <div class="extra" id="urlOut"></div>
+      <div class="footer"><div id="dateOut"></div><div>Stack: HTML · CSS · Bootstrap · JavaScript · Node.js · Express · MongoDB · React</div></div>
+    </div>
+  </div>
+
+  <script>
+    const KINDS = {
+      completion: { title: 'CERTIFICATE OF COURSE COMPLETION', text: 'has successfully completed the <b>Full Stack Web Development Program</b>, covering HTML, CSS, Bootstrap, JavaScript, Node.js, Express.js, MongoDB and React.', c: ['#1c7ed6', '#0b7285'] },
+      internship: { title: 'INTERNSHIP CERTIFICATE', text: 'as an intern, for completing the <b>Full Stack Web Development Internship Program</b> and building and deploying a complete web product.', c: ['#f08c00', '#1971c2'] },
+      super: { title: 'CERTIFICATE FOR BEST PERFORMANCE — SUPER INTERN', text: 'as a <b>Super Intern</b>, for successfully completing the Full Stack Web Development Program and building a fully-featured web product, demonstrating exceptional skills in problem-solving, coding and communication.', c: ['#1864ab', '#3b5bdb'], stars: '★★★★★' },
+      m1: { title: 'CERTIFICATE OF COMPLETION · MODULE ONE', text: 'has successfully completed <b>Module One: HTML, CSS &amp; Bootstrap</b> of the Full Stack Web Development Program.', c: ['#7048e8', '#9c36b5'] },
+      m2: { title: 'CERTIFICATE OF COMPLETION · MODULE TWO', text: 'has successfully completed <b>Module Two: JavaScript</b> of the Full Stack Web Development Program.', c: ['#f59f00', '#e8590c'] },
+      m3: { title: 'CERTIFICATE OF COMPLETION · MODULE THREE', text: 'has successfully completed <b>Module Three: Node.js, Express.js &amp; MongoDB</b> of the Full Stack Web Development Program.', c: ['#2f9e44', '#087f5b'] },
+      m4: { title: 'CERTIFICATE OF COMPLETION · MODULE FOUR', text: 'has successfully completed <b>Module Four: React.js</b> of the Full Stack Web Development Program.', c: ['#1098ad', '#1c7ed6'] },
+    };
+    const $ = (id) => document.getElementById(id);
+    $('date').valueAsDate = new Date();
+    function update() {
+      const k = KINDS[$('kind').value];
+      $('kindTitle').textContent = k.title;
+      $('nameOut').textContent = $('name').value.trim() || 'Your Name';
+      $('textOut').innerHTML = k.text;
+      $('stars').textContent = k.stars || '';
+      $('urlOut').textContent = $('url').value.trim() ? 'Capstone project: ' + $('url').value.trim() : '';
+      const d = $('date').value ? new Date($('date').value + 'T12:00:00') : new Date();
+      $('dateOut').textContent = 'Date: ' + d.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+      $('cert').style.setProperty('--c1', k.c[0]);
+      $('cert').style.setProperty('--c2', k.c[1]);
+    }
+    ['name', 'kind', 'url', 'date'].forEach((id) => $(id).addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>

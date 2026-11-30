@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calc">
+    <h1>💵 Tip Calculator</h1>
+    <label for="bill">Bill amount ($)</label>
+    <input id="bill" type="number" min="0" step="0.01" placeholder="0.00">
+
+    <p class="label">Tip</p>
+    <div class="tips" id="tips">
+      <button data-tip="5">5%</button><button data-tip="10" class="active">10%</button>
+      <button data-tip="15">15%</button><button data-tip="20">20%</button>
+    </div>
+
+    <label for="people">Number of people</label>
+    <input id="people" type="number" min="1" step="1" value="1">
+    <p class="error" id="error"></p>
+
+    <div class="result">
+      <div><span>Tip per person</span><strong id="tipEach">$0.00</strong></div>
+      <div><span>Total per person</span><strong id="totalEach">$0.00</strong></div>
+    </div>
+    <button id="reset" class="reset">Reset</button>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

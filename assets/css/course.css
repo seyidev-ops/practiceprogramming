@@ -1,0 +1,42 @@
+:root {
+  --theme-color: #d9480f;
+  --accent: #1c7ed6;
+}
+body { color: #1f2937; }
+.markdown-section { max-width: 900px; font-size: 16px; line-height: 1.7; }
+.markdown-section h1 { color: #111827; }
+.markdown-section h2 { border-bottom: 1px solid #eee; padding-bottom: .3em; margin-top: 2.2em; }
+.markdown-section img { border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.markdown-section table { display: table; width: 100%; }
+.markdown-section code { color: #c2255c; }
+.markdown-section pre > code { color: #525252; }
+
+/* Video embeds */
+.video-embed { position: relative; padding-top: 56.25%; margin: 1.2em 0 .3em; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.demo-video { width: 100%; border-radius: 10px; margin: 1.2em 0 .3em; background: #000; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.video-caption { font-size: .9em; color: #6b7280; margin-top: 0 !important; }
+
+/* Callouts */
+.markdown-section blockquote { border-left: 4px solid #ced4da; background: #f8f9fa; color: #374151; padding: .6em 1em; border-radius: 0 8px 8px 0; }
+.markdown-section blockquote.tip { border-color: #f59f00; background: #fff9db; }
+.markdown-section blockquote.warn { border-color: #e03131; background: #fff5f5; }
+.markdown-section blockquote.check { border-color: #2f9e44; background: #ebfbee; }
+.markdown-section blockquote.analogy { border-color: #7048e8; background: #f3f0ff; }
+.markdown-section blockquote p { margin: .3em 0; }
+
+/* Progress */
+.complete-box { margin: 3em 0 1em; text-align: center; }
+.complete-btn { font-size: 1.05em; padding: .7em 1.4em; border-radius: 999px; border: 2px solid #2f9e44; background: #fff; color: #2f9e44; cursor: pointer; font-weight: 600; }
+.complete-btn.done { background: #2f9e44; color: #fff; }
+.sidebar .tick { color: #2f9e44; font-weight: 700; }
+#progress-summary .bar { height: 14px; background: #e9ecef; border-radius: 999px; overflow: hidden; }
+#progress-summary .bar div { height: 100%; background: linear-gradient(90deg, #f76707, #2f9e44); }
+
+/* Cards on the home page (plain HTML tables render fine on GitHub too) */
+.app-nav { font-weight: 600; }
+.sidebar-nav > ul > li > p, .sidebar-nav strong { color: #111827; }
+@media (max-width: 600px) { .markdown-section { padding: 20px 16px; } }
+
+/* Screenshots inside tables: keep them compact */
+.markdown-section td img { max-width: 100%; max-height: 220px; object-fit: contain; box-shadow: 0 1px 4px rgba(0,0,0,.12); }

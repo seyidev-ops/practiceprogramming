@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breakfast places | FoodieHub</title>
+</head>
+<body>
+  <!-- A smaller header used on inner pages -->
+  <header class="page-header">
+    <a href="index.html" class="logo small">e!</a>
+    <div class="nav-right">
+      <a href="#" class="nav-link">Log in</a>
+      <a href="#" class="nav-button">Sign up</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Breakfast places in Mumbai</h1>
+
+    <div class="filter-layout">
+      <!-- ===== LEFT: the filter panel ===== -->
+      <aside class="filter-panel">
+        <h2>Filters</h2>
+
+        <label for="location">Select Location</label>
+        <select id="location">
+          <option>Select location</option>
+          <option>Lagos</option>
+          <option>Nairobi</option>
+          <option selected>Mumbai</option>
+          <option>London</option>
+        </select>
+
+        <h3>Cuisine</h3>
+        <label class="check"><input type="checkbox" name="cuisine" value="1"> African</label>
+        <label class="check"><input type="checkbox" name="cuisine" value="2"> Indian</label>
+        <label class="check"><input type="checkbox" name="cuisine" value="3"> Chinese</label>
+        <label class="check"><input type="checkbox" name="cuisine" value="4"> Italian</label>
+        <label class="check"><input type="checkbox" name="cuisine" value="5"> Fast Food</label>
+
+        <h3>Cost For Two</h3>
+        <label class="check"><input type="radio" name="cost" value="0-10"> Less than $10</label>
+        <label class="check"><input type="radio" name="cost" value="10-20"> $10 to $20</label>
+        <label class="check"><input type="radio" name="cost" value="20-30"> $20 to $30</label>
+        <label class="check"><input type="radio" name="cost" value="30-50"> $30 to $50</label>
+        <label class="check"><input type="radio" name="cost" value="50-9999"> $50+</label>
+
+        <h3>Sort</h3>
+        <label class="check"><input type="radio" name="sort" value="1" checked> Price low to high</label>
+        <label class="check"><input type="radio" name="sort" value="-1"> Price high to low</label>
+      </aside>
+
+      <!-- ===== RIGHT: the search results ===== -->
+      <section class="results">
+        <article class="result-card">
+          <div class="result-top">
+            <img src="images/restaurant-snacks.svg" alt="Vada Pav Express">
+            <div>
+              <h2><a href="details.html">Vada Pav Express</a></h2>
+              <p class="locality">Andheri</p>
+              <p class="address">20 Andheri Road, Mumbai</p>
+            </div>
+          </div>
+          <hr>
+          <table class="result-facts">
+            <tr><td>CUISINES:</td><td>Indian, Fast Food</td></tr>
+            <tr><td>COST FOR TWO:</td><td>$4</td></tr>
+          </table>
+        </article>
+
+        <article class="result-card">
+          <div class="result-top">
+            <img src="images/restaurant-breakfast.svg" alt="Bombay Breakfast Club">
+            <div>
+              <h2><a href="details.html">Bombay Breakfast Club</a></h2>
+              <p class="locality">Bandra</p>
+              <p class="address">19 Bandra Road, Mumbai</p>
+            </div>
+          </div>
+          <hr>
+          <table class="result-facts">
+            <tr><td>CUISINES:</td><td>Indian</td></tr>
+            <tr><td>COST FOR TWO:</td><td>$7</td></tr>
+          </table>
+        </article>
+
+        <!-- Pagination: page numbers at the bottom -->
+        <nav class="pagination">
+          <a href="#">&lt;</a>
+          <a href="#" class="active">1</a>
+          <a href="#">2</a>
+          <a href="#">3</a>
+          <a href="#">&gt;</a>
+        </nav>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

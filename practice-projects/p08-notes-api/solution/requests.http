@@ -1,0 +1,31 @@
+### Try these with the "REST Client" extension in VS Code, or copy them into Postman.
+
+### Create a note
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{ "title": "Buy groceries", "body": "Rice, tomatoes, peppers", "pinned": true }
+
+### List all notes
+GET http://localhost:3000/notes
+
+### Search notes
+GET http://localhost:3000/notes?search=buy
+
+### Get one note (paste a real _id from the list)
+GET http://localhost:3000/notes/PASTE_ID_HERE
+
+### Update a note
+PUT http://localhost:3000/notes/PASTE_ID_HERE
+Content-Type: application/json
+
+{ "title": "Buy groceries (done)", "pinned": false }
+
+### Delete a note
+DELETE http://localhost:3000/notes/PASTE_ID_HERE
+
+### Validation error example (no title) -> 400
+POST http://localhost:3000/notes
+Content-Type: application/json
+
+{ "body": "I forgot the title" }
